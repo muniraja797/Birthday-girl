@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Archana </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      padding: 30px;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 34px;
+    }
+
+    #text {
+      font-size: 20px;
+      margin-top: 30px;
+      min-height: 120px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 20px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e63950;
+    }
+
+    img {
+      margin-top: 20px;
+      max-width: 260px;
+      border-radius: 15px;
+      display: none;
+    }
+
+    #caption {
+      display: none;
+      margin-top: 10px;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1> Happy Birthday Archana </h1>
+
+<div id="text"></div>
+
+<button onclick="startStory()">Start</button>
+<button onclick="nextPart()">Next</button>
+<button onclick="finalSurprise()">Final Surprise</button>
+
+<!-- Image -->
+<img id="photo" src="./archana.jpg">
+<p id="caption">One of my favorite memories </p>
+
+<!-- Music -->
+<audio id="music" src="YOUR_MUSIC_LINK_HERE"></audio>
+
+<!-- Confetti -->
+<canvas id="confetti"></canvas>
+
+<script>
+const parts = [
+  "Hey Archana  I made this just for you.",
+  "You are really fun to talk to. You make normal days feel better.",
+  "I still remember the little things, like your smile and our conversations.",
+  "I think I like you a little more than I expected ",
+  "I am really happy that I know you.",
+  "Happy Birthday, Archana  I hope this year brings you lots of happiness."
+];
+
+let part = 0;
+let i = 0;
+
+function typeText(text) {
+  const el = document.getElementById("text");
+  el.innerHTML = "";
+  i = 0;
+
+  function typing() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, 35);
+    }
+  }
+  typing();
+}
+
+function startStory() {
+  document.getElementById("music").play().catch(() => {});
+  part = 0;
+  typeText(parts[part]);
+}
+
+function nextPart() {
+  part++;
+
+  // Show image automatically at this step
+  if (part === 2) {
+    document.getElementById("photo").style.display = "block";
+    document.getElementById("caption").style.display = "block";
+  }
+
+  if (part < parts.length) {
+    typeText(parts[part]);
+  } else {
+    document.getElementById("text").innerHTML = "Click Final Surprise ";
+  }
+}
+
+function finalSurprise() {
+  document.body.style.background = "black";
+  document.body.style.color = "white";
+  document.getElementById("text").innerHTML =
+    " HAPPY BIRTHDAY ARCHANA <br><br>You are really special to me ";
+
+  startConfetti();
+}
+
+// Confetti
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let confetti = [];
+
+for (let i = 0; i < 120; i++) {
+  confetti.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 6 + 2,
+    d: Math.random() * 50
+  });
+}
+
+function drawConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  confetti.forEach(c => {
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  confetti.forEach(c => {
+    c.y += 2;
+    if (c.y > canvas.height) {
+      c.y = 0;
+      c.x = Math.random() * canvas.width;
+    }
+  });
+}
+
+function startConfetti() {
+  setInterval(drawConfetti, 20);
+}
+</script>
+
+</body>
+</html>
